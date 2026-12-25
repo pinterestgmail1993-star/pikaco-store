@@ -124,7 +124,7 @@ async function handleAdmin(path, request, env, db) {
       db.prepare("SELECT COUNT(DISTINCT sid) n FROM visits WHERE ts>?").bind(now - 7 * DAY),
       db.prepare("SELECT AVG(dur) d FROM visits WHERE ts>? AND dur>0").bind(now - 7 * DAY),
       db.prepare("SELECT COUNT(*) n FROM cart_events WHERE action='add' AND ts>?").bind(now - DAY),
-      db.prepare("SELECT strftime('%Y-%m-%d', ts/1000, 'unixepoch') day, COUNT(*) n FROM visits WHERE ts>? GROUP BY day ORDER BY day DESC LIMIT 14").bind(now - 14 * DAY),
+      db.prepare("SELECT strftime('%Y-%m-%d', ts/1000, 'unixepoch', '+5 hours') day, COUNT(*) n FROM visits WHERE ts>? GROUP BY day ORDER BY day DESC LIMIT 14").bind(now - 14 * DAY),
       db.prepare("SELECT path, COUNT(*) v, AVG(dur) d FROM visits WHERE ts>? GROUP BY path ORDER BY v DESC LIMIT 25").bind(now - 7 * DAY),
       db.prepare("SELECT name, COUNT(*) n FROM cart_events WHERE action='add' AND ts>? GROUP BY slug ORDER BY n DESC LIMIT 10").bind(now - 30 * DAY),
       db.prepare("SELECT * FROM orders ORDER BY id DESC LIMIT 100"),
