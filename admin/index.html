@@ -130,7 +130,7 @@ function render(d){
  $("login").style.display="none";$("setup").style.display="none";
  $("dash").style.display="block";$("logout").style.display="inline-block";$("refresh").style.display="inline-block";$("clearan").style.display="inline-block";$("clearor").style.display="inline-block";
  var cards=[
-  [d.visitsToday,"visits today"],[d.visits7d,"visits 7 days"],[d.uniqueVisitors,"unique visitors"],
+  [d.visitsToday,"visits (last 24h)"],[d.visits7d,"visits 7 days"],[d.uniqueVisitors,"unique visitors"],
   [fmtDur(d.avgDuration),"avg time on page"],[d.cartAddsToday,"cart adds today"],
   ["Rs "+Number(d.revenue||0).toLocaleString(),d.orders.length+" orders"]];
  $("cards").innerHTML=cards.map(function(c){return '<div class="card"><b>'+c[0]+'</b><span>'+c[1]+'</span></div>'}).join("");
